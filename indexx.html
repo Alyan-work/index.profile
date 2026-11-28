@@ -1,0 +1,1696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alyan Khan | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* GLOBAL */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --blue:#2563eb;
+    --dark:#172033;
+    --gray:#7b8495;
+    --light:#f6f8fc;
+    --border:#e9edf4;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:85px;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:white;
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* NAVBAR */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    color:var(--dark);
+}
+
+.logo span{
+    color:var(--blue);
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:var(--gray);
+    font-size:13px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--blue);
+}
+
+.nav-button{
+    background:var(--blue);
+    color:white;
+    padding:13px 20px;
+    border-radius:8px;
+    font-size:12px;
+    transition:.3s;
+}
+
+.nav-button:hover{
+    background:#1748b5;
+    transform:translateY(-3px);
+}
+
+.menu{
+    display:none;
+    font-size:23px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    max-width:1200px;
+    min-height:650px;
+    padding:80px 25px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+}
+
+.hero-content{
+    flex:1;
+    animation:slideLeft 1s ease;
+}
+
+.available{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:11px 16px;
+    background:#f2f7ff;
+    border:1px solid #dce9ff;
+    border-radius:30px;
+    color:var(--blue);
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.green-dot{
+    width:8px;
+    height:8px;
+    background:#22c55e;
+    border-radius:50%;
+    box-shadow:0 0 0 4px #22c55e20;
+}
+
+.hero h1{
+    font-size:clamp(45px,6vw,75px);
+    line-height:1.15;
+    margin:28px 0 15px;
+    letter-spacing:-3px;
+}
+
+.hero h1 span{
+    color:var(--blue);
+}
+
+.hero h2{
+    font-size:20px;
+    color:#64748b;
+    margin-bottom:18px;
+}
+
+.hero-content>p{
+    max-width:540px;
+    color:var(--gray);
+    font-size:14px;
+    line-height:2;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.primary-btn,
+.outline-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 23px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.primary-btn{
+    background:var(--blue);
+    color:white;
+    border:none;
+}
+
+.primary-btn:hover{
+    background:#1748b5;
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px #2563eb30;
+}
+
+.outline-btn{
+    border:1px solid #dce2eb;
+    color:var(--dark);
+}
+
+.outline-btn:hover{
+    border-color:var(--blue);
+    color:var(--blue);
+}
+
+.hero-social{
+    display:flex;
+    gap:15px;
+    margin-top:40px;
+}
+
+.hero-social a{
+    height:40px;
+    width:40px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:50%;
+    color:#64748b;
+    transition:.3s;
+}
+
+.hero-social a:hover{
+    background:var(--blue);
+    color:white;
+    transform:translateY(-4px);
+}
+
+/* HERO IMAGE */
+
+.hero-visual{
+    width:420px;
+    height:420px;
+    position:relative;
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+    animation:slideRight 1s ease;
+}
+
+.circle-bg{
+    position:absolute;
+    width:380px;
+    height:380px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#eaf2ff,#f7faff);
+    border:1px solid #dce9ff;
+}
+
+.profile-card{
+    position:relative;
+    z-index:2;
+    width:270px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px 22px;
+    text-align:center;
+    box-shadow:0 25px 60px #17203315;
+    transition:.4s;
+}
+
+.profile-card:hover{
+    transform:translateY(-8px);
+}
+
+.profile-avatar{
+    width:115px;
+    height:115px;
+    margin:0 auto 18px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#2563eb,#75b2ff);
+    color:white;
+    font-size:45px;
+    font-weight:800;
+    border-radius:50%;
+    border:7px solid #eff6ff;
+}
+
+.profile-card h3{
+    font-size:21px;
+}
+
+.profile-card p{
+    color:var(--gray);
+    font-size:12px;
+    margin-top:7px;
+}
+
+.profile-line{
+    height:1px;
+    background:var(--border);
+    margin:20px 0;
+}
+
+.profile-bottom{
+    display:flex;
+    justify-content:space-between;
+    font-size:9px;
+    color:var(--gray);
+}
+
+.online{
+    color:#16a34a;
+}
+
+.floating-box{
+    position:absolute;
+    z-index:3;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 10px 30px #17203315;
+    font-size:11px;
+    font-weight:700;
+    animation:float 3s ease-in-out infinite;
+}
+
+.floating-box i{
+    color:var(--blue);
+    font-size:21px;
+}
+
+.float-one{
+    top:70px;
+    left:-5px;
+}
+
+.float-two{
+    bottom:75px;
+    right:-5px;
+    animation-delay:1s;
+}
+
+/* STATS */
+
+.stats{
+    max-width:1100px;
+    margin:auto;
+    padding:35px 25px;
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+}
+
+.stat h2{
+    font-size:35px;
+}
+
+.stat h2 span{
+    color:var(--blue);
+}
+
+.stat p{
+    font-size:12px;
+    color:var(--gray);
+    margin-top:7px;
+}
+
+/* SECTIONS */
+
+.section{
+    padding:100px 25px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title>span{
+    color:var(--blue);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+.section-title h2{
+    font-size:clamp(28px,4vw,40px);
+    margin:15px 0;
+}
+
+.section-title h2 b{
+    color:var(--blue);
+}
+
+.section-title p{
+    color:var(--gray);
+    font-size:13px;
+}
+
+/* ABOUT */
+
+.about{
+    background:var(--light);
+}
+
+.about-content{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-shape{
+    min-height:280px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    border-radius:20px;
+    color:white;
+    background:linear-gradient(135deg,#1d4ed8,#60a5fa);
+    box-shadow:0 20px 45px #2563eb25;
+    text-align:center;
+    padding:20px;
+}
+
+.about-shape i{
+    font-size:60px;
+    margin-bottom:25px;
+}
+
+.about-shape h3{
+    font-size:22px;
+}
+
+.about-shape p{
+    font-size:12px;
+    margin-top:10px;
+}
+
+.about-right h3{
+    font-size:25px;
+    margin-bottom:20px;
+}
+
+.about-right p{
+    color:var(--gray);
+    line-height:2;
+    font-size:13px;
+    margin-bottom:17px;
+}
+
+.text-button{
+    display:inline-flex;
+    gap:10px;
+    color:var(--blue);
+    font-size:13px;
+    font-weight:700;
+    margin-top:10px;
+}
+
+/* SKILLS */
+
+.skill-grid{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.skill-card{
+    padding:28px 22px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    transition:.3s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px #17203312;
+    border-color:#cbdcff;
+}
+
+.skill-icon{
+    height:48px;
+    width:48px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    font-size:25px;
+    margin-bottom:20px;
+}
+
+.html{color:#e75b25;background:#fff0e8;}
+.css{color:#2563eb;background:#eaf2ff;}
+.js{color:#b88a00;background:#fff8d9;}
+.responsive{color:#16a34a;background:#e9fbed;}
+
+.skill-card h3{
+    font-size:16px;
+}
+
+.skill-card p{
+    color:var(--gray);
+    font-size:11px;
+    line-height:1.8;
+    margin:12px 0 20px;
+}
+
+.progress{
+    height:7px;
+    background:#edf0f5;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg,#2563eb,#60a5fa);
+    border-radius:20px;
+}
+
+.skill-percent{
+    color:var(--blue);
+    text-align:right;
+    font-size:11px;
+    font-weight:700;
+    margin-top:8px;
+}
+
+/* PROJECTS */
+
+.projects{
+    background:var(--light);
+}
+
+.project-grid{
+    max-width:1150px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.project-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.project-card:hover{
+    transform:translateY(-9px);
+    box-shadow:0 20px 45px #17203312;
+}
+
+.project-image{
+    height:240px;
+    padding:18px;
+    position:relative;
+    overflow:hidden;
+    object-fit: cover;
+}
+
+.nova{background:linear-gradient(135deg,#123a75,#228db7);}
+.dashboard{background:linear-gradient(135deg,#292b6d,#7777cb);}
+.ecommerce{background:linear-gradient(135deg,#075e4a,#43b98c);}
+
+.project-top{
+    display:flex;
+    justify-content:space-between;
+    color:white;
+    font-size:10px;
+    font-weight:600;
+}
+
+.project-design{
+    margin:28px auto 0;
+    width:90%;
+    min-height:180px;
+    background:white;
+    border-radius:8px;
+    padding:13px;
+    color:#172033;
+    box-shadow:0 12px 25px #00000020;
+}
+
+.mock-nav{
+    display:flex;
+    justify-content:space-between;
+    font-size:8px;
+}
+
+.mock-nav b{color:#2563eb;}
+.mock-nav span{font-size:6px;color:#64748b;}
+
+.project-design h2{
+    font-size:21px;
+    line-height:1.2;
+    margin-top:18px;
+}
+
+.project-design p{
+    font-size:8px;
+    color:#64748b;
+    margin-top:5px;
+}
+
+.mock-button{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    padding:7px 12px;
+    font-size:8px;
+    border-radius:4px;
+    margin-top:10px;
+}
+
+.dashboard-mock{
+    display:flex;
+    height:175px;
+    margin:28px auto 0;
+    width:94%;
+    border-radius:8px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 12px 25px #00000020;
+}
+
+.dash-sidebar{
+    width:32%;
+    background:#20244c;
+    padding:12px 8px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    color:white;
+    font-size:7px;
+}
+
+.dash-sidebar b{color:#a5b4fc;}
+
+.dash-main{
+    flex:1;
+    padding:13px;
+    color:#172033;
+}
+
+.dash-main h3{
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.dash-stats{
+    display:flex;
+    gap:7px;
+}
+
+.dash-stats div{
+    flex:1;
+    background:#eef2ff;
+    padding:9px 5px;
+    border-radius:5px;
+    font-size:7px;
+}
+
+.dash-stats b{
+    color:#4f46e5;
+    font-size:12px;
+}
+
+.dash-chart{
+    height:55px;
+    display:flex;
+    align-items:end;
+    justify-content:space-around;
+    margin-top:10px;
+    background:#f7f8ff;
+}
+
+.dash-chart i{
+    width:13px;
+    background:#818cf8;
+    border-radius:3px 3px 0 0;
+}
+
+.dash-chart i:nth-child(1){height:35%;}
+.dash-chart i:nth-child(2){height:60%;}
+.dash-chart i:nth-child(3){height:45%;}
+.dash-chart i:nth-child(4){height:90%;}
+.dash-chart i:nth-child(5){height:70%;}
+
+.shop-mock{
+    width:92%;
+    margin:27px auto;
+    background:white;
+    border-radius:8px;
+    padding:12px;
+    color:#172033;
+}
+
+.shop-mock>b{
+    font-size:10px;
+}
+
+.shop-mock>b span{color:#16a34a;}
+
+.shop-banner{
+    margin-top:10px;
+    background:#e8f7ef;
+    padding:15px;
+}
+
+.shop-banner small{color:#168454;font-size:6px;}
+
+.shop-banner h2{
+    font-size:19px;
+    line-height:1.2;
+    margin:5px 0;
+}
+
+.shop-banner>span{
+    color:#168454;
+    font-size:7px;
+    font-weight:800;
+}
+
+.shop-products{
+    display:flex;
+    justify-content:space-around;
+    margin-top:9px;
+}
+
+.shop-products div{
+    width:32%;
+    text-align:center;
+    padding:5px;
+    background:#f4f7f7;
+    border-radius:4px;
+    font-size:19px;
+}
+
+/* PROJECTS SECTION */
+.projects {
+    padding: 90px 8%;
+    background: #f8fafc;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    color: #111827;
+    margin: 12px 0;
+}
+
+.section-heading h2 b {
+    color: #2563eb;
+}
+
+.section-heading p {
+    color: #64748b;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #00000015;
+}
+
+.project-image {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.07);
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info span {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.project-info h3 {
+    color: #111827;
+    font-size: 20px;
+    margin: 12px 0;
+}
+
+.project-info p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.project-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.project-btn:hover {
+    background: #1d4ed8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .projects {
+        padding: 65px 5%;
+    }
+}
+
+/* CONTACT */
+
+.contact-box{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 15px 45px #17203308;
+}
+
+.contact-info{
+    padding:40px;
+    background:#eff5ff;
+}
+
+.contact-info h3{font-size:26px;}
+
+.contact-info>p{
+    color:var(--gray);
+    font-size:12px;
+    line-height:1.9;
+    margin:15px 0 35px;
+}
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.contact-item>i{
+    height:42px;
+    width:42px;
+    display:grid;
+    place-items:center;
+    background:white;
+    color:var(--blue);
+    border-radius:9px;
+}
+
+.contact-item small{color:var(--gray);font-size:10px;}
+.contact-item h4{font-size:12px;margin-top:4px;word-break:break-word;}
+
+.contact form{padding:40px;}
+
+.contact input,
+.contact textarea{
+    width:100%;
+    margin-bottom:17px;
+    padding:14px;
+    border:1px solid var(--border);
+    background:#fafcff;
+    border-radius:7px;
+    outline:none;
+    font-family:inherit;
+    font-size:12px;
+    resize:vertical;
+}
+
+.contact input:focus,
+.contact textarea:focus{
+    border-color:var(--blue);
+    background:white;
+}
+
+#formStatus{
+    margin-top:15px;
+    color:#16a34a;
+    font-size:12px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:55px 20px 25px;
+    background:#f7f9fc;
+}
+
+footer>p{
+    color:var(--gray);
+    font-size:12px;
+    margin:12px 0 22px;
+}
+
+.footer-social{
+    display:flex;
+    justify-content:center;
+    gap:13px;
+}
+
+.footer-social a{
+    width:37px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    color:#64748b;
+    border-radius:50%;
+    transition:.3s;
+}
+
+.footer-social a:hover{
+    background:var(--blue);
+    color:white;
+}
+
+.footer-line{
+    max-width:1100px;
+    height:1px;
+    background:#e4e9f1;
+    margin:30px auto 20px;
+}
+
+footer small{
+    color:var(--gray);
+    font-size:10px;
+}
+
+/* BACK TO TOP */
+
+#topBtn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    height:43px;
+    width:43px;
+    background:var(--blue);
+    color:white;
+    border:none;
+    border-radius:9px;
+    cursor:pointer;
+    display:none;
+    z-index:99;
+}
+
+/* ANIMATIONS */
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+@keyframes slideLeft{
+    from{opacity:0;transform:translateX(-40px);}
+    to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes slideRight{
+    from{opacity:0;transform:translateX(40px);}
+    to{opacity:1;transform:translateX(0);}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .hero{gap:20px;}
+
+    .hero-visual{
+        transform:scale(.85);
+        margin:-30px;
+    }
+
+    .skill-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .project-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .project-card:last-child{
+        grid-column:1/-1;
+        max-width:550px;
+        width:100%;
+        justify-self:center;
+    }
+}
+
+@media(max-width:700px){
+
+    .navbar{padding:15px 20px;}
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        padding:25px;
+        background:white;
+        flex-direction:column;
+        gap:22px;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.show{display:flex;}
+
+    .nav-button{display:none;}
+
+    .menu{display:block;}
+
+    .hero{
+        flex-direction:column-reverse;
+        text-align:center;
+        padding-top:50px;
+    }
+
+    .hero-visual{
+        transform:scale(.85);
+        margin:-20px 0;
+    }
+
+    .hero-content>p{margin:auto;}
+
+    .hero-buttons,.hero-social{justify-content:center;}
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+        gap:35px;
+    }
+
+    .about-content{
+        grid-template-columns:1fr;
+        gap:25px;
+    }
+
+    .project-grid{grid-template-columns:1fr;}
+
+    .project-card:last-child{grid-column:auto;}
+
+    .contact-box{grid-template-columns:1fr;}
+
+    .contact-info,.contact form{padding:25px;}
+
+    .section{padding:75px 20px;}
+}
+
+@media(max-width:450px){
+
+    .hero-visual{
+        transform:scale(.72);
+        margin:-45px 0;
+    }
+
+    .hero h1{font-size:44px;}
+
+    .hero h2{font-size:16px;}
+
+    .skill-grid{grid-template-columns:1fr;}
+
+    .section-title h2{font-size:29px;}
+
+    .stats{padding:30px 10px;}
+
+    .stat h2{font-size:28px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="navbar">
+
+    <a href="#home" class="logo">ALYAN.K<span>.</span></a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="nav-button">
+        Let's Talk ↗
+    </a>
+
+    <div class="menu" id="menu">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+</nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="available">
+            <span class="green-dot"></span>
+            AVAILABLE FOR NEW OPPORTUNITIES
+        </div>
+
+        <h1>
+            Hello, I'm<br>
+            <span>Alyan Khan.</span>
+        </h1>
+
+        <h2>Frontend Developer & Creative Designer</h2>
+
+        <p>
+            I design and build beautiful, modern and responsive
+            websites. I love creating digital experiences that
+            combine creativity, design and technology.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="primary-btn">
+                Explore Projects ↗
+            </a>
+
+            <a href="#contact" class="outline-btn">
+                Contact Me
+            </a>
+        </div>
+
+        <div class="hero-social">
+            <a href="https://github.com/" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="circle-bg"></div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">AK</div>
+            <h3>Alyan Khan</h3>
+            <p>Frontend Developer</p>
+
+            <div class="profile-line"></div>
+
+            <div class="profile-bottom">
+                <span><i class="fa-solid fa-code"></i> Web Development</span>
+                <span class="online">● Online</span>
+            </div>
+        </div>
+
+        <div class="floating-box float-one">
+            <i class="fa-brands fa-html5"></i>
+            HTML Developer
+        </div>
+
+        <div class="floating-box float-two">
+            <i class="fa-solid fa-palette"></i>
+            Creative Design
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>03<span>+</span></h2>
+        <p>Personal Projects</p>
+    </div>
+
+    <div class="stat">
+        <h2>03<span>+</span></h2>
+        <p>Technologies</p>
+    </div>
+
+    <div class="stat">
+        <h2>100<span>%</span></h2>
+        <p>Passion to Learn</p>
+    </div>
+
+    <div class="stat">
+        <h2>∞</h2>
+        <p>Creative Ideas</p>
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <div class="section-title">
+        <span>ABOUT ME</span>
+        <h2>Turning Ideas Into <b>Reality.</b></h2>
+        <p>Get to know the person behind the code.</p>
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-shape">
+            <i class="fa-solid fa-code"></i>
+            <h3>Code. Create. Innovate.</h3>
+            <p>Building my future one project at a time.</p>
+        </div>
+
+        <div class="about-right">
+
+            <h3>I'm Alyan Khan</h3>
+
+            <p>
+                I'm an aspiring Frontend Developer passionate
+                about creating attractive and user-friendly websites.
+                I enjoy working with HTML, CSS and JavaScript.
+            </p>
+
+            <p>
+                I'm continuously learning new technologies,
+                improving my coding skills and building real-world
+                projects to grow as a developer.
+            </p>
+
+            <a href="#contact" class="text-button">
+                Let's Connect ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section class="section skills" id="skills">
+
+    <div class="section-title">
+        <span>MY EXPERTISE</span>
+        <h2>Skills & <b>Technologies</b></h2>
+        <p>Technologies I use to bring ideas to life.</p>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon html">
+                <i class="fa-brands fa-html5"></i>
+            </div>
+            <h3>HTML5</h3>
+            <p>Semantic structure and clean coding.</p>
+            <div class="progress"><span style="width:90%"></span></div>
+            <div class="skill-percent">90%</div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon css">
+                <i class="fa-brands fa-css3-alt"></i>
+            </div>
+            <h3>CSS3</h3>
+            <p>Responsive layouts and modern UI design.</p>
+            <div class="progress"><span style="width:85%"></span></div>
+            <div class="skill-percent">95%</div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon js">
+                <i class="fa-brands fa-js"></i>
+            </div>
+            <h3>JavaScript</h3>
+            <p>Interactive features and functionality.</p>
+            <div class="progress"><span style="width:45%"></span></div>
+            <div class="skill-percent">45%</div>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon responsive">
+                <i class="fa-solid fa-mobile-screen"></i>
+            </div>
+            <h3>Responsive Design</h3>
+            <p>Websites for mobile, tablet and desktop.</p>
+            <div class="progress"><span style="width:80%"></span></div>
+            <div class="skill-percent">80%</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<!-- PROJECTS SECTION START -->
+<section class="projects" id="projects">
+
+    <div class="section-heading">
+        <span>MY WORK</span>
+        <h2>My Recent <b>Projects</b></h2>
+        <p>Here are some of my latest web development projects.</p>
+    </div>
+
+    <div class="project-container">
+
+        <!-- PROJECT 1 -->
+        <div class="project-card">
+
+            <a href="https://alyan2607f-cyber.github.io/NovaTech./"
+               target="_blank">
+                <div class="project-image">
+                    <img src="image/nova screensho.png" alt="NovaTech Project">
+                </div>
+            </a>
+
+            <div class="project-info">
+                <span>HTML • CSS • JavaScript</span>
+                <h3>NovaTech Landing Page</h3>
+                <p>A modern and responsive landing page with beautiful design.</p>
+
+                <a href="https://alyan2607f-cyber.github.io/NovaTech./"
+                   target="_blank" class="project-btn">
+                    View Project ↗
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT 2 -->
+        <div class="project-card">
+
+            <a href="https://alyan-work.github.io/indexd.html/"
+               target="_blank">
+                <div class="project-image">
+                    <img src="image/dashboooooooooooooooo.png" alt="Admin Dashboard">
+                </div>
+            </a>
+
+            <div class="project-info">
+                <span>HTML • CSS • JavaScript</span>
+                <h3>Admin Dashboard</h3>
+                <p>A professional dashboard with statistics and activity sections.</p>
+
+                <a href="https://alyan-work.github.io/indexd.html/"
+                   target="_blank" class="project-btn">
+                    View Project ↗
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT 3 -->
+        <div class="project-card">
+
+            <a href="https://alyan-work.github.io/indexx.html/"
+               target="_blank">
+                <div class="project-image">
+                    <img src="image/E commmmmmmmmmm.png" alt="E-commerce Website">
+                </div>
+            </a>
+
+            <div class="project-info">
+                <span>HTML • CSS • JavaScript</span>
+                <h3>E-commerce Website</h3>
+                <p>A stylish online shopping website with product cards.</p>
+
+                <a href="https://alyan-work.github.io/indexx.html/"
+                   target="_blank" class="project-btn">
+                    View Project ↗
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- PROJECTS SECTION END -->
+
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+    <div class="section-title">
+        <span>CONTACT ME</span>
+        <h2>Let's Build Something <b>Great.</b></h2>
+        <p>Have an idea? I'd love to hear about it.</p>
+    </div>
+
+    <div class="contact-box">
+
+        <div class="contact-info">
+
+            <h3>Let's Talk!</h3>
+
+            <p>
+                I'm always interested in learning, connecting
+                and discussing creative web projects.
+            </p>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <small>Email</small>
+                    <h4>alyan2607f@aptechsite.net</h4>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <small>Location</small>
+                    <h4>Pakistan</h4>
+                </div>
+            </div>
+
+        </div>
+
+        <form id="contactForm">
+
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <input type="text" id="subject" placeholder="Subject" required>
+
+            <textarea id="message" rows="5"
+            placeholder="Your Message..." required></textarea>
+
+            <button type="submit" class="primary-btn">
+                Send Message ↗
+            </button>
+
+            <p id="formStatus"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <a href="#home" class="logo">ALYAN.K<span>.</span></a>
+
+    <p>Designing Today. Building Tomorrow.</p>
+
+    <div class="footer-social">
+        <a href="https://github.com/" target="_blank"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+
+    <div class="footer-line"></div>
+
+    <small>© 2026 Alyan Khan. All Rights Reserved.</small>
+
+</footer>
+
+
+<button id="topBtn" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE NAVBAR
+
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
+
+menu.addEventListener("click",function(){
+
+    navLinks.classList.toggle("show");
+
+    menu.innerHTML = navLinks.classList.contains("show")
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+
+// CLOSE MOBILE MENU
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+
+    link.addEventListener("click",function(){
+
+        navLinks.classList.remove("show");
+
+        menu.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+    });
+
+});
+
+
+// ACTIVE NAVBAR
+
+const sections = document.querySelectorAll("section[id]");
+const links = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll",function(){
+
+    let current = "";
+
+    sections.forEach(section=>{
+
+        const top = section.offsetTop - 150;
+
+        if(window.scrollY >= top){
+            current = section.id;
+        }
+
+    });
+
+    links.forEach(link=>{
+
+        link.classList.remove("active");
+
+        if(link.getAttribute("href")==="#"+current){
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+
+// BACK TO TOP
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll",function(){
+
+    if(window.scrollY > 400){
+        topBtn.style.display = "block";
+    }
+    else{
+        topBtn.style.display = "none";
+    }
+
+});
+
+topBtn.addEventListener("click",function(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+
+// CONTACT FORM
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit",function(event){
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    // APNA EMAIL YAHAN LIKHNA
+
+    const receiver = "your-email@example.com";
+
+    const body =
+    "Name: "+name+
+    "\nEmail: "+email+
+    "\n\nMessage: "+message;
+
+    const mailto =
+    "mailto:"+receiver+
+    "?subject="+encodeURIComponent(subject)+
+    "&body="+encodeURIComponent(body);
+
+    document.getElementById("formStatus").textContent =
+    "Opening your email application...";
+
+    window.location.href = mailto;
+
+});
+
+</script>
+
+</body>
+</html>
