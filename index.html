@@ -2,1323 +2,742 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alyan Khan | Portfolio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-
-/* GLOBAL */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-:root{
-    --blue:#2563eb;
-    --dark:#172033;
-    --gray:#7b8495;
-    --light:#f6f8fc;
-    --border:#e9edf4;
-}
-
-html{
-    scroll-behavior:smooth;
-    scroll-padding-top:85px;
-}
-
-body{
-    font-family:'Inter',sans-serif;
-    background:white;
-    color:var(--dark);
-    overflow-x:hidden;
-}
-
-a{
-    text-decoration:none;
-}
-
-/* NAVBAR */
-
-header{
-    position:sticky;
-    top:0;
-    z-index:1000;
-    background:rgba(255,255,255,.94);
-    backdrop-filter:blur(15px);
-    border-bottom:1px solid var(--border);
-}
-
-.navbar{
-    max-width:1200px;
-    margin:auto;
-    padding:18px 25px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-}
-
-.logo{
-    font-size:30px;
-    font-weight:800;
-    color:var(--dark);
-}
-
-.logo span{
-    color:var(--blue);
-}
-
-.nav-links{
-    display:flex;
-    gap:30px;
-    list-style:none;
-}
-
-.nav-links a{
-    color:var(--gray);
-    font-size:13px;
-    font-weight:600;
-    transition:.3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active{
-    color:var(--blue);
-}
-
-.nav-button{
-    background:var(--blue);
-    color:white;
-    padding:13px 20px;
-    border-radius:8px;
-    font-size:12px;
-    transition:.3s;
-}
-
-.nav-button:hover{
-    background:#1748b5;
-    transform:translateY(-3px);
-}
-
-.menu{
-    display:none;
-    font-size:23px;
-    cursor:pointer;
-}
-
-/* HERO */
-
-.hero{
-    max-width:1200px;
-    min-height:650px;
-    padding:80px 25px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:50px;
-}
-
-.hero-content{
-    flex:1;
-    animation:slideLeft 1s ease;
-}
-
-.available{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    padding:11px 16px;
-    background:#f2f7ff;
-    border:1px solid #dce9ff;
-    border-radius:30px;
-    color:var(--blue);
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:1px;
-}
-
-.green-dot{
-    width:8px;
-    height:8px;
-    background:#22c55e;
-    border-radius:50%;
-    box-shadow:0 0 0 4px #22c55e20;
-}
-
-.hero h1{
-    font-size:clamp(45px,6vw,75px);
-    line-height:1.15;
-    margin:28px 0 15px;
-    letter-spacing:-3px;
-}
-
-.hero h1 span{
-    color:var(--blue);
-}
-
-.hero h2{
-    font-size:20px;
-    color:#64748b;
-    margin-bottom:18px;
-}
-
-.hero-content>p{
-    max-width:540px;
-    color:var(--gray);
-    font-size:14px;
-    line-height:2;
-}
-
-.hero-buttons{
-    display:flex;
-    gap:15px;
-    margin-top:30px;
-    flex-wrap:wrap;
-}
-
-.primary-btn,
-.outline-btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    padding:15px 23px;
-    border-radius:8px;
-    font-size:12px;
-    font-weight:700;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.primary-btn{
-    background:var(--blue);
-    color:white;
-    border:none;
-}
-
-.primary-btn:hover{
-    background:#1748b5;
-    transform:translateY(-4px);
-    box-shadow:0 10px 25px #2563eb30;
-}
-
-.outline-btn{
-    border:1px solid #dce2eb;
-    color:var(--dark);
-}
-
-.outline-btn:hover{
-    border-color:var(--blue);
-    color:var(--blue);
-}
-
-.hero-social{
-    display:flex;
-    gap:15px;
-    margin-top:40px;
-}
-
-.hero-social a{
-    height:40px;
-    width:40px;
-    display:grid;
-    place-items:center;
-    border:1px solid var(--border);
-    border-radius:50%;
-    color:#64748b;
-    transition:.3s;
-}
-
-.hero-social a:hover{
-    background:var(--blue);
-    color:white;
-    transform:translateY(-4px);
-}
-
-/* HERO IMAGE */
-
-.hero-visual{
-    width:420px;
-    height:420px;
-    position:relative;
-    display:grid;
-    place-items:center;
-    flex-shrink:0;
-    animation:slideRight 1s ease;
-}
-
-.circle-bg{
-    position:absolute;
-    width:380px;
-    height:380px;
-    border-radius:50%;
-    background:linear-gradient(135deg,#eaf2ff,#f7faff);
-    border:1px solid #dce9ff;
-}
-
-.profile-card{
-    position:relative;
-    z-index:2;
-    width:270px;
-    background:white;
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:30px 22px;
-    text-align:center;
-    box-shadow:0 25px 60px #17203315;
-    transition:.4s;
-}
-
-.profile-card:hover{
-    transform:translateY(-8px);
-}
-
-.profile-avatar{
-    width:115px;
-    height:115px;
-    margin:0 auto 18px;
-    display:grid;
-    place-items:center;
-    background:linear-gradient(135deg,#2563eb,#75b2ff);
-    color:white;
-    font-size:45px;
-    font-weight:800;
-    border-radius:50%;
-    border:7px solid #eff6ff;
-}
-
-.profile-card h3{
-    font-size:21px;
-}
-
-.profile-card p{
-    color:var(--gray);
-    font-size:12px;
-    margin-top:7px;
-}
-
-.profile-line{
-    height:1px;
-    background:var(--border);
-    margin:20px 0;
-}
-
-.profile-bottom{
-    display:flex;
-    justify-content:space-between;
-    font-size:9px;
-    color:var(--gray);
-}
-
-.online{
-    color:#16a34a;
-}
-
-.floating-box{
-    position:absolute;
-    z-index:3;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:white;
-    padding:15px;
-    border-radius:10px;
-    box-shadow:0 10px 30px #17203315;
-    font-size:11px;
-    font-weight:700;
-    animation:float 3s ease-in-out infinite;
-}
-
-.floating-box i{
-    color:var(--blue);
-    font-size:21px;
-}
-
-.float-one{
-    top:70px;
-    left:-5px;
-}
-
-.float-two{
-    bottom:75px;
-    right:-5px;
-    animation-delay:1s;
-}
-
-/* STATS */
-
-.stats{
-    max-width:1100px;
-    margin:auto;
-    padding:35px 25px;
-    border-top:1px solid var(--border);
-    border-bottom:1px solid var(--border);
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    text-align:center;
-}
-
-.stat h2{
-    font-size:35px;
-}
-
-.stat h2 span{
-    color:var(--blue);
-}
-
-.stat p{
-    font-size:12px;
-    color:var(--gray);
-    margin-top:7px;
-}
-
-/* SECTIONS */
-
-.section{
-    padding:100px 25px;
-}
-
-.section-title{
-    text-align:center;
-    margin-bottom:55px;
-}
-
-.section-title>span{
-    color:var(--blue);
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:3px;
-}
-
-.section-title h2{
-    font-size:clamp(28px,4vw,40px);
-    margin:15px 0;
-}
-
-.section-title h2 b{
-    color:var(--blue);
-}
-
-.section-title p{
-    color:var(--gray);
-    font-size:13px;
-}
-
-/* ABOUT */
-
-.about{
-    background:var(--light);
-}
-
-.about-content{
-    max-width:1000px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:60px;
-    align-items:center;
-}
-
-.about-shape{
-    min-height:280px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    border-radius:20px;
-    color:white;
-    background:linear-gradient(135deg,#1d4ed8,#60a5fa);
-    box-shadow:0 20px 45px #2563eb25;
-    text-align:center;
-    padding:20px;
-}
-
-.about-shape i{
-    font-size:60px;
-    margin-bottom:25px;
-}
-
-.about-shape h3{
-    font-size:22px;
-}
-
-.about-shape p{
-    font-size:12px;
-    margin-top:10px;
-}
-
-.about-right h3{
-    font-size:25px;
-    margin-bottom:20px;
-}
-
-.about-right p{
-    color:var(--gray);
-    line-height:2;
-    font-size:13px;
-    margin-bottom:17px;
-}
-
-.text-button{
-    display:inline-flex;
-    gap:10px;
-    color:var(--blue);
-    font-size:13px;
-    font-weight:700;
-    margin-top:10px;
-}
-
-/* SKILLS */
-
-.skill-grid{
-    max-width:1100px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-}
-
-.skill-card{
-    padding:28px 22px;
-    border:1px solid var(--border);
-    border-radius:13px;
-    transition:.3s;
-}
-
-.skill-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 35px #17203312;
-    border-color:#cbdcff;
-}
-
-.skill-icon{
-    height:48px;
-    width:48px;
-    display:grid;
-    place-items:center;
-    border-radius:10px;
-    font-size:25px;
-    margin-bottom:20px;
-}
-
-.html{color:#e75b25;background:#fff0e8;}
-.css{color:#2563eb;background:#eaf2ff;}
-.js{color:#b88a00;background:#fff8d9;}
-.responsive{color:#16a34a;background:#e9fbed;}
-
-.skill-card h3{
-    font-size:16px;
-}
-
-.skill-card p{
-    color:var(--gray);
-    font-size:11px;
-    line-height:1.8;
-    margin:12px 0 20px;
-}
-
-.progress{
-    height:7px;
-    background:#edf0f5;
-    border-radius:20px;
-    overflow:hidden;
-}
-
-.progress span{
-    display:block;
-    height:100%;
-    background:linear-gradient(90deg,#2563eb,#60a5fa);
-    border-radius:20px;
-}
-
-.skill-percent{
-    color:var(--blue);
-    text-align:right;
-    font-size:11px;
-    font-weight:700;
-    margin-top:8px;
-}
-
-/* PROJECTS */
-
-.projects{
-    background:var(--light);
-}
-
-.project-grid{
-    max-width:1150px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:25px;
-}
-
-.project-card{
-    background:white;
-    border:1px solid var(--border);
-    border-radius:15px;
-    overflow:hidden;
-    transition:.35s;
-}
-
-.project-card:hover{
-    transform:translateY(-9px);
-    box-shadow:0 20px 45px #17203312;
-}
-
-.project-image{
-    height:240px;
-    padding:18px;
-    position:relative;
-    overflow:hidden;
-    object-fit: cover;
-}
-
-.nova{background:linear-gradient(135deg,#123a75,#228db7);}
-.dashboard{background:linear-gradient(135deg,#292b6d,#7777cb);}
-.ecommerce{background:linear-gradient(135deg,#075e4a,#43b98c);}
-
-.project-top{
-    display:flex;
-    justify-content:space-between;
-    color:white;
-    font-size:10px;
-    font-weight:600;
-}
-
-.project-design{
-    margin:28px auto 0;
-    width:90%;
-    min-height:180px;
-    background:white;
-    border-radius:8px;
-    padding:13px;
-    color:#172033;
-    box-shadow:0 12px 25px #00000020;
-}
-
-.mock-nav{
-    display:flex;
-    justify-content:space-between;
-    font-size:8px;
-}
-
-.mock-nav b{color:#2563eb;}
-.mock-nav span{font-size:6px;color:#64748b;}
-
-.project-design h2{
-    font-size:21px;
-    line-height:1.2;
-    margin-top:18px;
-}
-
-.project-design p{
-    font-size:8px;
-    color:#64748b;
-    margin-top:5px;
-}
-
-.mock-button{
-    display:inline-block;
-    background:#2563eb;
-    color:white;
-    padding:7px 12px;
-    font-size:8px;
-    border-radius:4px;
-    margin-top:10px;
-}
-
-.dashboard-mock{
-    display:flex;
-    height:175px;
-    margin:28px auto 0;
-    width:94%;
-    border-radius:8px;
-    overflow:hidden;
-    background:white;
-    box-shadow:0 12px 25px #00000020;
-}
-
-.dash-sidebar{
-    width:32%;
-    background:#20244c;
-    padding:12px 8px;
-    display:flex;
-    flex-direction:column;
-    gap:16px;
-    color:white;
-    font-size:7px;
-}
-
-.dash-sidebar b{color:#a5b4fc;}
-
-.dash-main{
-    flex:1;
-    padding:13px;
-    color:#172033;
-}
-
-.dash-main h3{
-    font-size:12px;
-    margin-bottom:10px;
-}
-
-.dash-stats{
-    display:flex;
-    gap:7px;
-}
-
-.dash-stats div{
-    flex:1;
-    background:#eef2ff;
-    padding:9px 5px;
-    border-radius:5px;
-    font-size:7px;
-}
-
-.dash-stats b{
-    color:#4f46e5;
-    font-size:12px;
-}
-
-.dash-chart{
-    height:55px;
-    display:flex;
-    align-items:end;
-    justify-content:space-around;
-    margin-top:10px;
-    background:#f7f8ff;
-}
-
-.dash-chart i{
-    width:13px;
-    background:#818cf8;
-    border-radius:3px 3px 0 0;
-}
-
-.dash-chart i:nth-child(1){height:35%;}
-.dash-chart i:nth-child(2){height:60%;}
-.dash-chart i:nth-child(3){height:45%;}
-.dash-chart i:nth-child(4){height:90%;}
-.dash-chart i:nth-child(5){height:70%;}
-
-.shop-mock{
-    width:92%;
-    margin:27px auto;
-    background:white;
-    border-radius:8px;
-    padding:12px;
-    color:#172033;
-}
-
-.shop-mock>b{
-    font-size:10px;
-}
-
-.shop-mock>b span{color:#16a34a;}
-
-.shop-banner{
-    margin-top:10px;
-    background:#e8f7ef;
-    padding:15px;
-}
-
-.shop-banner small{color:#168454;font-size:6px;}
-
-.shop-banner h2{
-    font-size:19px;
-    line-height:1.2;
-    margin:5px 0;
-}
-
-.shop-banner>span{
-    color:#168454;
-    font-size:7px;
-    font-weight:800;
-}
-
-.shop-products{
-    display:flex;
-    justify-content:space-around;
-    margin-top:9px;
-}
-
-.shop-products div{
-    width:32%;
-    text-align:center;
-    padding:5px;
-    background:#f4f7f7;
-    border-radius:4px;
-    font-size:19px;
-}
-
-/* PROJECTS SECTION */
-.projects {
-    padding: 90px 8%;
-    background: #f8fafc;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.section-heading span {
-    color: #2563eb;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
-}
-
-.section-heading h2 {
-    font-size: 36px;
-    color: #111827;
-    margin: 12px 0;
-}
-
-.section-heading h2 b {
-    color: #2563eb;
-}
-
-.section-heading p {
-    color: #64748b;
-}
-
-.project-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.project-card {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 1px solid #e5e7eb;
-    transition: 0.3s;
-}
-
-.project-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px #00000015;
-}
-
-.project-image {
-    width: 100%;
-    height: 210px;
-    overflow: hidden;
-}
-
-.project-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: 0.4s;
-}
-
-.project-card:hover .project-image img {
-    transform: scale(1.07);
-}
-
-.project-info {
-    padding: 22px;
-}
-
-.project-info span {
-    color: #2563eb;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.project-info h3 {
-    color: #111827;
-    font-size: 20px;
-    margin: 12px 0;
-}
-
-.project-info p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.project-btn {
-    display: inline-block;
-    text-decoration: none;
-    background: #2563eb;
-    color: white;
-    padding: 11px 20px;
-    border-radius: 7px;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.project-btn:hover {
-    background: #1d4ed8;
-}
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-    .project-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .project-container {
-        grid-template-columns: 1fr;
-    }
-
-    .section-heading h2 {
-        font-size: 28px;
-    }
-
-    .projects {
-        padding: 65px 5%;
-    }
-}
-
-/* CONTACT */
-
-.contact-box{
-    max-width:1000px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:.8fr 1.2fr;
-    border:1px solid var(--border);
-    border-radius:16px;
-    overflow:hidden;
-    box-shadow:0 15px 45px #17203308;
-}
-
-.contact-info{
-    padding:40px;
-    background:#eff5ff;
-}
-
-.contact-info h3{font-size:26px;}
-
-.contact-info>p{
-    color:var(--gray);
-    font-size:12px;
-    line-height:1.9;
-    margin:15px 0 35px;
-}
-
-.contact-item{
-    display:flex;
-    align-items:center;
-    gap:15px;
-    margin-bottom:25px;
-}
-
-.contact-item>i{
-    height:42px;
-    width:42px;
-    display:grid;
-    place-items:center;
-    background:white;
-    color:var(--blue);
-    border-radius:9px;
-}
-
-.contact-item small{color:var(--gray);font-size:10px;}
-.contact-item h4{font-size:12px;margin-top:4px;word-break:break-word;}
-
-.contact form{padding:40px;}
-
-.contact input,
-.contact textarea{
-    width:100%;
-    margin-bottom:17px;
-    padding:14px;
-    border:1px solid var(--border);
-    background:#fafcff;
-    border-radius:7px;
-    outline:none;
-    font-family:inherit;
-    font-size:12px;
-    resize:vertical;
-}
-
-.contact input:focus,
-.contact textarea:focus{
-    border-color:var(--blue);
-    background:white;
-}
-
-#formStatus{
-    margin-top:15px;
-    color:#16a34a;
-    font-size:12px;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    padding:55px 20px 25px;
-    background:#f7f9fc;
-}
-
-footer>p{
-    color:var(--gray);
-    font-size:12px;
-    margin:12px 0 22px;
-}
-
-.footer-social{
-    display:flex;
-    justify-content:center;
-    gap:13px;
-}
-
-.footer-social a{
-    width:37px;
-    height:37px;
-    display:grid;
-    place-items:center;
-    border:1px solid var(--border);
-    color:#64748b;
-    border-radius:50%;
-    transition:.3s;
-}
-
-.footer-social a:hover{
-    background:var(--blue);
-    color:white;
-}
-
-.footer-line{
-    max-width:1100px;
-    height:1px;
-    background:#e4e9f1;
-    margin:30px auto 20px;
-}
-
-footer small{
-    color:var(--gray);
-    font-size:10px;
-}
-
-/* BACK TO TOP */
-
-#topBtn{
-    position:fixed;
-    right:25px;
-    bottom:25px;
-    height:43px;
-    width:43px;
-    background:var(--blue);
-    color:white;
-    border:none;
-    border-radius:9px;
-    cursor:pointer;
-    display:none;
-    z-index:99;
-}
-
-/* ANIMATIONS */
-
-@keyframes float{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-12px);}
-}
-
-@keyframes slideLeft{
-    from{opacity:0;transform:translateX(-40px);}
-    to{opacity:1;transform:translateX(0);}
-}
-
-@keyframes slideRight{
-    from{opacity:0;transform:translateX(40px);}
-    to{opacity:1;transform:translateX(0);}
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px){
-
-    .hero{gap:20px;}
-
-    .hero-visual{
-        transform:scale(.85);
-        margin:-30px;
-    }
-
-    .skill-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .project-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .project-card:last-child{
-        grid-column:1/-1;
-        max-width:550px;
-        width:100%;
-        justify-self:center;
-    }
-}
-
-@media(max-width:700px){
-
-    .navbar{padding:15px 20px;}
-
-    .nav-links{
-        display:none;
-        position:absolute;
-        top:72px;
-        left:0;
-        width:100%;
-        padding:25px;
-        background:white;
-        flex-direction:column;
-        gap:22px;
-        border-bottom:1px solid var(--border);
-    }
-
-    .nav-links.show{display:flex;}
-
-    .nav-button{display:none;}
-
-    .menu{display:block;}
-
-    .hero{
-        flex-direction:column-reverse;
-        text-align:center;
-        padding-top:50px;
-    }
-
-    .hero-visual{
-        transform:scale(.85);
-        margin:-20px 0;
-    }
-
-    .hero-content>p{margin:auto;}
-
-    .hero-buttons,.hero-social{justify-content:center;}
-
-    .stats{
-        grid-template-columns:repeat(2,1fr);
-        gap:35px;
-    }
-
-    .about-content{
-        grid-template-columns:1fr;
-        gap:25px;
-    }
-
-    .project-grid{grid-template-columns:1fr;}
-
-    .project-card:last-child{grid-column:auto;}
-
-    .contact-box{grid-template-columns:1fr;}
-
-    .contact-info,.contact form{padding:25px;}
-
-    .section{padding:75px 20px;}
-}
-
-@media(max-width:450px){
-
-    .hero-visual{
-        transform:scale(.72);
-        margin:-45px 0;
-    }
-
-    .hero h1{font-size:44px;}
-
-    .hero h2{font-size:16px;}
-
-    .skill-grid{grid-template-columns:1fr;}
-
-    .section-title h2{font-size:29px;}
-
-    .stats{padding:30px 10px;}
-
-    .stat h2{font-size:28px;}
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Bite</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- NAVBAR -->
-
 <header>
-<nav class="navbar">
+    <div class="navbar">
+        <div class="logo">
+            <h1>♨️𝐓𝐚𝐬𝐭𝐲 <span>𝐁𝐢𝐭𝐞</span></h1>
+        </div>
+        <button class="menu-toggle" id="menu-toggle">
+    ☰
+</button>
+        <ul id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
 
-    <a href="#home" class="logo">ALYAN.K<span>.</span></a>
-
-    <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-
-    <a href="#contact" class="nav-button">
-        Let's Talk ↗
-    </a>
-
-    <div class="menu" id="menu">
-        <i class="fa-solid fa-bars"></i>
+        <button class="btn">
+            <a href="#cart-container">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </a>
+        </button>
     </div>
-
-</nav>
 </header>
 
-
-<!-- HERO -->
+<!-- HERO SECTION -->
 
 <section class="hero" id="home">
-
     <div class="hero-content">
+        <h2>Welcome to <span>Tasty </span> Bite</h2>
+        <p>Delicious food <br><span>Delivered Fast!</span></p>
+        <small>
+            Enjoy your favorite meals with Tasty Bite.
+            Fresh ingredients, amazing taste and fast delivery
+            right to your doorstep.
+        </small>
+    </div>
+</section>
 
-        <div class="available">
-            <span class="green-dot"></span>
-            AVAILABLE FOR NEW OPPORTUNITIES
+<!-- CATEGORIES SECTION -->
+
+<section class="categories" id="categories">
+    <div class="container">
+
+        <div class="categories-head">
+            <h2>Our <span>Categories</span></h2>
+            <p>Discover our delicious food categories!</p>
         </div>
 
-        <h1>
-            Hello, I'm<br>
-            <span>Alyan Khan.</span>
-        </h1>
+        <div class="categories-box">
 
-        <h2>Frontend Developer & Creative Designer</h2>
+            <div class="category"><div class="emoji">🍕</div><h3>Pizza</h3></div>
+            <div class="category"><div class="emoji">🍔</div><h3>Burger</h3></div>
+            <div class="category"><div class="emoji">🍟</div><h3>French Fries</h3></div>
+            <div class="category"><div class="emoji">🌮</div><h3>Tacos</h3></div>
+            <div class="category"><div class="emoji">🍗</div><h3>Chicken</h3></div>
+            <div class="category"><div class="emoji">🥪</div><h3>Sandwich</h3></div>
+            <div class="category"><div class="emoji">🍝</div><h3>Pasta</h3></div>
+            <div class="category"><div class="emoji">🍩</div><h3>Donuts</h3></div>
+            <div class="category"><div class="emoji">🍰</div><h3>Cakes</h3></div>
+            <div class="category"><div class="emoji">🍦</div><h3>Ice Cream</h3></div>
+            <div class="category"><div class="emoji">🍣</div><h3>Sushi</h3></div>
+            <div class="category"><div class="emoji">🥤</div><h3>Drinks</h3></div>
 
-        <p>
-            I design and build beautiful, modern and responsive
-            websites. I love creating digital experiences that
-            combine creativity, design and technology.
-        </p>
+        </div>
+    </div>
+</section>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="primary-btn">
-                Explore Projects ↗
-            </a>
+<!-- MENU SECTION -->
 
-            <a href="#contact" class="outline-btn">
-                Contact Me
-            </a>
+<section class="menu" id="menu">
+
+    <div class="menu-container">
+        <h2>Our Menu</h2>
+        <p>Check out our delicious menu!</p>
+        <input type="text" id="search" placeholder="🔍 Search your favorite food...">
+    </div>
+
+    <div class="menu-box">
+
+        <!-- PIZZA -->
+
+        <div class="menu-item">
+            <img src="image/Pizza Margherita.jpg" alt="">
+            <h4>Pizza Margherita</h4>
+            <p>Classic pizza with tomato sauce, mozzarella cheese, and fresh basil.</p>
+            <span class="price">$12.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
         </div>
 
-        <div class="hero-social">
-            <a href="https://github.com/" target="_blank"><i class="fa-brands fa-github"></i></a>
-            <a href="https://linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="https://instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <div class="menu-item">
+            <img src="image/pepperoni pizza.jpg" alt="Pepperoni Pizza">
+            <h4>Pepperoni Pizza</h4>
+            <p>Delicious pizza topped with spicy pepperoni, mozzarella cheese, and tomato sauce.</p>
+            <span class="price">$14.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/BBQ Chicken Pizza.jpg" alt="BBQ Chicken Pizza">
+            <h4>BBQ Chicken Pizza</h4>
+            <p>Smoky BBQ sauce topped with grilled chicken, onions, and melted cheese.</p>
+            <span class="price">$16.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Four Cheese Pizza.jpg" alt="Cheese Pizza">
+            <h4>Four Cheese Pizza</h4>
+            <p>A cheesy delight made with mozzarella, cheddar, parmesan, and cream cheese.</p>
+            <span class="price">$15.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Veggie Supreme.jpg" alt="Veggie Pizza">
+            <h4>Veggie Supreme</h4>
+            <p>Fresh capsicum, mushrooms, olives, onions, and sweet corn with cheese.</p>
+            <span class="price">$13.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Tikka Pizza.jpg" alt="Chicken Tikka Pizza">
+            <h4>Chicken Tikka Pizza</h4>
+            <p>Spicy chicken tikka, fresh onions, green peppers, and creamy mozzarella.</p>
+            <span class="price">$17.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Fajita Pizza.jpg" alt="Chicken Fajita Pizza">
+            <h4>Chicken Fajita Pizza</h4>
+            <p>Juicy fajita chicken with jalapenos, capsicum, onions, and special sauce.</p>
+            <span class="price">$16.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Hawaiian Pizza.jpg" alt="Hawaiian Pizza">
+            <h4>Hawaiian Pizza</h4>
+            <p>A sweet and savory combination of pineapple, cheese, and chicken.</p>
+            <span class="price">$18.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Spicy Mexican Pizza.jpg" alt="Spicy Pizza">
+            <h4>Spicy Mexican Pizza</h4>
+            <p>Loaded with spicy chicken, jalapenos, red peppers, and hot chili sauce.</p>
+            <span class="price">$19.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- BURGERS -->
+
+        <div class="menu-item">
+            <img src="image/Cheeseburger.jpg" alt="Cheeseburger">
+            <h4>Cheeseburger</h4>
+            <p>Juicy beef patty with cheddar cheese, lettuce, tomato, and special sauce.</p>
+            <span class="price">$9.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Classic Beef Burger.jpg" alt="Classic Beef Burger">
+            <h4>Classic Beef Burger</h4>
+            <p>Grilled beef patty with fresh lettuce, tomato, onions, and creamy sauce.</p>
+            <span class="price">$8.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Zinger Burger.jpg" alt="Chicken Zinger Burger">
+            <h4>Chicken Zinger Burger</h4>
+            <p>Crispy fried chicken fillet with fresh lettuce and spicy mayonnaise.</p>
+            <span class="price">$9.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Double Cheese Burger.jpg" alt="Double Cheese Burger">
+            <h4>Double Cheese Burger</h4>
+            <p>Two juicy beef patties loaded with double cheddar cheese and special sauce.</p>
+            <span class="price">$12.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/BBQ Smoke Burger.jpg" alt="BBQ Burger">
+            <h4>BBQ Smoke Burger</h4>
+            <p>Smoky BBQ beef patty with caramelized onions, cheese, and BBQ sauce.</p>
+            <span class="price">$11.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Grilled Chicken Burger.jpg" alt="Chicken Burger">
+            <h4>Grilled Chicken Burger</h4>
+            <p>Tender grilled chicken breast with fresh vegetables and garlic sauce.</p>
+            <span class="price">$10.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Spicy Mexican Burger.jpg" alt="Spicy Burger">
+            <h4>Spicy Mexican Burger</h4>
+            <p>Spicy beef patty with jalapenos, pepper jack cheese, and chili sauce.</p>
+            <span class="price">$13.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Mushroom Swiss Burger.jpg" alt="Mushroom Burger">
+            <h4>Mushroom Swiss Burger</h4>
+            <p>Juicy beef patty topped with sauteed mushrooms and melted Swiss cheese.</p>
+            <span class="price">$12.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- PASTA -->
+
+        <div class="menu-item">
+            <img src="image/Creamy Pink Sauce Pasta.jpg" alt="Creamy Pink Pasta">
+            <h4>Creamy Pink Sauce Pasta</h4>
+            <p>A delicious blend of creamy white sauce and tangy tomato sauce with herbs.</p>
+            <span class="price">$11.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Garlic Shrimp Pasta.jpg" alt="Shrimp Pasta">
+            <h4>Garlic Shrimp Pasta</h4>
+            <p>Juicy shrimp tossed with pasta, garlic butter, lemon, and fresh parsley.</p>
+            <span class="price">$15.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Spaghetti Bolognese.jpg" alt="Spaghetti Bolognese">
+            <h4>Spaghetti Bolognese</h4>
+            <p>Classic spaghetti served with rich minced beef and homemade tomato sauce.</p>
+            <span class="price">$13.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Cheesy Chicken Macaroni.jpg" alt="Chicken Macaroni">
+            <h4>Cheesy Chicken Macaroni</h4>
+            <p>Macaroni mixed with tender chicken, creamy cheese sauce, and special spices.</p>
+            <span class="price">$12.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Alfredo Pasta.jpg" alt="Alfredo Pasta">
+            <h4>Chicken Alfredo Pasta</h4>
+            <p>Creamy white sauce pasta with grilled chicken, parmesan cheese, and herbs.</p>
+            <span class="price">$12.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Mac and Cheese.jpg" alt="Mac and Cheese">
+            <h4>Mac and Cheese</h4>
+            <p>Soft macaroni covered in rich melted cheddar cheese and creamy sauce.</p>
+            <span class="price">$9.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Classic Beef Lasagna.jpg" alt="Lasagna">
+            <h4>Classic Beef Lasagna</h4>
+            <p>Layers of pasta with seasoned beef, tomato sauce, and melted mozzarella.</p>
+            <span class="price">$14.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Creamy Mushroom Pasta.jpg" alt="Creamy Mushroom Pasta">
+            <h4>Creamy Mushroom Pasta</h4>
+            <p>Delicious pasta with fresh mushrooms, garlic, cream, and parmesan cheese.</p>
+            <span class="price">$11.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- CAKES -->
+
+        <div class="menu-item">
+            <img src="image/Chocolate Fudge Cake.jpg" alt="Chocolate Cake">
+            <h4>Chocolate Fudge Cake</h4>
+            <p>Rich chocolate cake layered with smooth chocolate cream and fudge frosting.</p>
+            <span class="price">$6.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Red Velvet Cake.jpg" alt="Red Velvet Cake">
+            <h4>Red Velvet Cake</h4>
+            <p>Soft red velvet sponge layered with delicious cream cheese frosting.</p>
+            <span class="price">$7.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Strawberry Dream Cake.jpg" alt="Strawberry Cake">
+            <h4>Strawberry Dream Cake</h4>
+            <p>Fluffy vanilla sponge topped with fresh strawberries and whipped cream.</p>
+            <span class="price">$6.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Black Forest Cake.jpg" alt="Black Forest Cake">
+            <h4>Black Forest Cake</h4>
+            <p>Chocolate sponge filled with whipped cream, cherries, and chocolate shavings.</p>
+            <span class="price">$8.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Vanilla Cream Cake.jpg" alt="Vanilla Cake">
+            <h4>Vanilla Cream Cake</h4>
+            <p>Soft vanilla sponge covered with silky vanilla buttercream and sprinkles.</p>
+            <span class="price">$5.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- ICE CREAM -->
+
+        <div class="menu-item">
+            <img src="image/Chocolate Fudge Ice Cream.jpg" alt="Chocolate Ice Cream">
+            <h4>Chocolate Fudge Ice Cream</h4>
+            <p>Rich and creamy chocolate ice cream topped with chocolate fudge and chips.</p>
+            <span class="price">$4.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Classic Vanilla Scoop.jpg" alt="Vanilla Ice Cream">
+            <h4>Classic Vanilla Scoop</h4>
+            <p>Smooth and creamy vanilla ice cream with a delicious sweet flavor.</p>
+            <span class="price">$3.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Oreo Cookie Ice Cream.jpg" alt="Oreo Ice Cream">
+            <h4>Oreo Cookie Ice Cream</h4>
+            <p>Creamy vanilla ice cream loaded with crunchy Oreo cookie pieces.</p>
+            <span class="price">$5.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- SUSHI -->
+
+        <div class="menu-item">
+            <img src="image/California Sushi Roll.jpg" alt="California Sushi Roll">
+            <h4>California Sushi Roll</h4>
+            <p>Fresh crab, creamy avocado, and cucumber wrapped in seasoned sushi rice.</p>
+            <span class="price">$10.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Fresh Salmon Sushi.jpg" alt="Salmon Sushi">
+            <h4>Fresh Salmon Sushi</h4>
+            <p>Fresh salmon slices served over perfectly seasoned Japanese sushi rice.</p>
+            <span class="price">$12.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Spicy Tuna Roll.jpg" alt="Spicy Tuna Roll">
+            <h4>Spicy Tuna Roll</h4>
+            <p>Tender tuna mixed with spicy mayo, cucumber, and delicious sushi rice.</p>
+            <span class="price">$11.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Veggie Sushi Roll.jpg" alt="Vegetable Sushi">
+            <h4>Veggie Sushi Roll</h4>
+            <p>A fresh combination of avocado, cucumber, carrots, and seasoned sushi rice.</p>
+            <span class="price">$8.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- DRINKS -->
+
+        <div class="menu-item">
+            <img src="image/Fresh Orange Juice.jpg" alt="Fresh Orange Juice">
+            <h4>Fresh Orange Juice</h4>
+            <p>Freshly squeezed oranges blended into a refreshing and healthy juice.</p>
+            <span class="price">$3.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Creamy Mango Shake.jpg" alt="Mango Shake">
+            <h4>Creamy Mango Shake</h4>
+            <p>Sweet mangoes blended with chilled milk and creamy vanilla ice cream.</p>
+            <span class="price">$4.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Strawberry Smoothie.jpg" alt="Strawberry Smoothie">
+            <h4>Strawberry Smoothie</h4>
+            <p>Fresh strawberries blended with yogurt and a touch of natural sweetness.</p>
+            <span class="price">$4.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Classic Cold Coffee.jpg" alt="Cold Coffee">
+            <h4>Classic Cold Coffee</h4>
+            <p>Rich coffee blended with chilled milk, ice, and smooth chocolate flavor.</p>
+            <span class="price">$5.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Fresh Lemonade.jpg" alt="Lemonade">
+            <h4>Fresh Lemonade</h4>
+            <p>A refreshing mix of fresh lemons, chilled water, and a little sweetness.</p>
+            <span class="price">$2.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chocolate Milkshake.jpg" alt="Chocolate Milkshake">
+            <h4>Chocolate Milkshake</h4>
+            <p>Thick chocolate milkshake topped with whipped cream and chocolate syrup.</p>
+            <span class="price">$5.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Watermelon Juice.jpg" alt="Watermelon Juice">
+            <h4>Watermelon Juice</h4>
+            <p>Fresh watermelon juice served chilled for a naturally sweet taste.</p>
+            <span class="price">$3.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Mint Margarit.jpg" alt="Mint Margarita">
+            <h4>Mint Margarita</h4>
+            <p>A cool blend of fresh mint, lemon, crushed ice, and sparkling soda.</p>
+            <span class="price">$4.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Blueberry Smoothie.jpg" alt="Blueberry Smoothie">
+            <h4>Blueberry Smoothie</h4>
+            <p>Juicy blueberries blended with creamy yogurt for a fruity refreshment.</p>
+            <span class="price">$5.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Peach Iced Tea.jpg" alt="Peach Iced Tea">
+            <h4>Peach Iced Tea</h4>
+            <p>Chilled black tea infused with sweet peach flavor and fresh lemon.</p>
+            <span class="price">$3.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- FRENCH FRIES -->
+
+        <div class="menu-item">
+            <img src="image/French Fries.jpg" alt="">
+            <h4>French Fries</h4>
+            <p>Crispy golden fries served with ketchup or your favorite dipping sauce.</p>
+            <span class="price">$4.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Cheese Loaded Fries.jpg" alt="Cheese Fries">
+            <h4>Cheese Loaded Fries</h4>
+            <p>Crispy golden fries topped with melted cheddar cheese and creamy sauce.</p>
+            <span class="price">$6.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Peri Peri Fries.jpg" alt="Peri Peri Fries">
+            <h4>Peri Peri Fries</h4>
+            <p>Crunchy fries tossed in spicy peri peri seasoning for a bold flavor.</p>
+            <span class="price">$5.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Loaded Chicken Fries.jpg" alt="Loaded Chicken Fries">
+            <h4>Loaded Chicken Fries</h4>
+            <p>Golden fries topped with crispy chicken, cheese, and special sauce.</p>
+            <span class="price">$8.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- TACOS -->
+
+        <div class="menu-item">
+            <img src="image/Beef Tacos.jpg" alt="Beef Tacos">
+            <h4>Beef Tacos</h4>
+            <p>Soft tortillas filled with seasoned beef, fresh lettuce, tomatoes, and cheese.</p>
+            <span class="price">$8.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Tacos.jpg" alt="Chicken Tacos">
+            <h4>Chicken Tacos</h4>
+            <p>Grilled chicken with fresh vegetables, melted cheese, and creamy sauce.</p>
+            <span class="price">$7.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Spicy Mexican Tacos.jpg" alt="Spicy Mexican Tacos">
+            <h4>Spicy Mexican Tacos</h4>
+            <p>Spicy beef, jalapenos, onions, and Mexican salsa wrapped in soft tortillas.</p>
+            <span class="price">$9.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Crispy Fish Tacos.jpg" alt="Crispy Fish Tacos">
+            <h4>Crispy Fish Tacos</h4>
+            <p>Crispy fish fillets topped with fresh cabbage, lemon sauce, and salsa.</p>
+            <span class="price">$10.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- CHICKEN -->
+
+        <div class="menu-item">
+            <img src="image/Crispy Fried Chicken.jpg" alt="Fried Chicken">
+            <h4>Crispy Fried Chicken</h4>
+            <p>Golden crispy chicken pieces seasoned with our special spices.</p>
+            <span class="price">$9.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Spicy Chicken Wings.jpg" alt="Chicken Wings">
+            <h4>Spicy Chicken Wings</h4>
+            <p>Juicy chicken wings coated in a delicious spicy sauce.</p>
+            <span class="price">$8.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Nuggets.jpg" alt="Chicken Nuggets">
+            <h4>Chicken Nuggets</h4>
+            <p>Crispy bite-sized chicken nuggets served with creamy dipping sauce.</p>
+            <span class="price">$6.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Grilled Chicken.jpg" alt="Grilled Chicken">
+            <h4>Grilled Chicken</h4>
+            <p>Tender grilled chicken marinated with herbs and special seasoning.</p>
+            <span class="price">$12.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Strips.jpg" alt="Chicken Strips">
+            <h4>Chicken Strips</h4>
+            <p>Crunchy chicken strips served with fresh fries and garlic sauce.</p>
+            <span class="price">$10.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Popcorn.jpg" alt="Chicken Popcorn">
+            <h4>Chicken Popcorn</h4>
+            <p>Small crispy chicken bites packed with delicious flavor and spices.</p>
+            <span class="price">$7.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- SANDWICHES -->
+
+        <div class="menu-item">
+            <img src="image/Club Sandwich.jpg" alt="Club Sandwich">
+            <h4>Club Sandwich</h4>
+            <p>Triple-layer sandwich filled with chicken, fresh lettuce, tomato, and mayonnaise.</p>
+            <span class="price">$8.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Grilled Cheese Sandwich.jpg" alt="Grilled Cheese Sandwich">
+            <h4>Grilled Cheese Sandwich</h4>
+            <p>Toasted bread filled with melted cheddar and mozzarella cheese.</p>
+            <span class="price">$6.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Chicken Sandwich.jpg" alt="Chicken Sandwich">
+            <h4>Chicken Sandwich</h4>
+            <p>Juicy grilled chicken with fresh vegetables and creamy garlic sauce.</p>
+            <span class="price">$9.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <!-- DONUTS -->
+
+        <div class="menu-item">
+            <img src="image/Chocolate Glazed Donut.jpg" alt="Chocolate Donut">
+            <h4>Chocolate Glazed Donut</h4>
+            <p>Soft fluffy donut covered with rich chocolate glaze and chocolate sprinkles.</p>
+            <span class="price">$3.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+        
+        <div class="menu-item">
+            <img src="image/Loaded Chicken Fries.jpg" alt="Loaded Chicken Fries">
+            <h4>Loaded Chicken Fries</h4>
+            <p>Golden fries topped with crispy chicken, cheese, and special sauce.</p>
+            <span class="price">$8.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+        <div class="menu-item">
+            <img src="image/Strawberry Donut.jpg" alt="Strawberry Donut">
+            <h4>Strawberry Donut</h4>
+            <p>Fresh soft donut topped with sweet strawberry icing and colorful sprinkles.</p>
+            <span class="price">$4.50</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
+        </div>
+
+        <div class="menu-item">
+            <img src="image/Oreo Crunch Donut.jpg" alt="Oreo Donut">
+            <h4>Oreo Crunch Donut</h4>
+            <p>Delicious donut filled with creamy vanilla and topped with crushed Oreo cookies.</p>
+            <span class="price">$5.99</span>
+            <button class="cart-btn" onclick="addToCart(this)">🛒 Add to Cart</button>
         </div>
 
     </div>
 
-    <div class="hero-visual">
+    <!-- SHOPPING CART -->
 
-        <div class="circle-bg"></div>
+    <div class="cart-container" id="cart-container">
 
-        <div class="profile-card">
-            <div class="profile-avatar">AK</div>
-            <h3>Alyan Khan</h3>
-            <p>Frontend Developer</p>
+        <h2>🛒 Your Shopping Cart</h2>
 
-            <div class="profile-line"></div>
+        <div id="cart-items">
+            <p>Your cart is empty!</p>
+        </div>
 
-            <div class="profile-bottom">
-                <span><i class="fa-solid fa-code"></i> Web Development</span>
-                <span class="online">● Online</span>
+        <h3>Total: $<span id="cart-total">0.00</span></h3>
+
+        <button onclick="clearCart()" class="clear-btn">
+            Clear Cart
+        </button>
+
+    </div>
+
+</section>
+
+<!-- About -->
+ <section class="about" id="about">
+
+    <div class="about-container">
+
+        <div class="about-img">
+            <img src="image/WhatsApp.png" alt="Delicious Food">
+            <div class="about-badge">
+                <h3>10+</h3>
+                <p>Years Experience</p>
             </div>
         </div>
 
-        <div class="floating-box float-one">
-            <i class="fa-brands fa-html5"></i>
-            HTML Developer
-        </div>
+        <div class="about-content">
 
-        <div class="floating-box float-two">
-            <i class="fa-solid fa-palette"></i>
-            Creative Design
-        </div>
+            <span class="about-tag">ABOUT TASTYBITE</span>
 
-    </div>
-
-</section>
-
-
-<!-- STATS -->
-
-<section class="stats">
-
-    <div class="stat">
-        <h2>03<span>+</span></h2>
-        <p>Personal Projects</p>
-    </div>
-
-    <div class="stat">
-        <h2>03<span>+</span></h2>
-        <p>Technologies</p>
-    </div>
-
-    <div class="stat">
-        <h2>100<span>%</span></h2>
-        <p>Passion to Learn</p>
-    </div>
-
-    <div class="stat">
-        <h2>∞</h2>
-        <p>Creative Ideas</p>
-    </div>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section class="section about" id="about">
-
-    <div class="section-title">
-        <span>ABOUT ME</span>
-        <h2>Turning Ideas Into <b>Reality.</b></h2>
-        <p>Get to know the person behind the code.</p>
-    </div>
-
-    <div class="about-content">
-
-        <div class="about-shape">
-            <i class="fa-solid fa-code"></i>
-            <h3>Code. Create. Innovate.</h3>
-            <p>Building my future one project at a time.</p>
-        </div>
-
-        <div class="about-right">
-
-            <h3>I'm Alyan Khan</h3>
+            <h2>
+                More Than Just Food,
+                <span>It's an Experience!</span>
+            </h2>
 
             <p>
-                I'm an aspiring Frontend Developer passionate
-                about creating attractive and user-friendly websites.
-                I enjoy working with HTML, CSS and JavaScript.
+                At TastyBite, we believe great food brings
+                people together. We create delicious moments
+                with fresh ingredients, rich flavors, and a
+                passion for perfection.
             </p>
 
             <p>
-                I'm continuously learning new technologies,
-                improving my coding skills and building real-world
-                projects to grow as a developer.
+                From your favorite classics to exciting new
+                flavors, every dish is carefully prepared to
+                make your dining experience unforgettable.
             </p>
 
-            <a href="#contact" class="text-button">
-                Let's Connect ↗
+            <div class="about-features">
+
+                <div class="feature">
+                    <span>✓</span>
+                    <p>Fresh Ingredients</p>
+                </div>
+
+                <div class="feature">
+                    <span>✓</span>
+                    <p>Premium Quality</p>
+                </div>
+
+                <div class="feature">
+                    <span>✓</span>
+                    <p>Fast Delivery</p>
+                </div>
+
+                <div class="feature">
+                    <span>✓</span>
+                    <p>Made With Love</p>
+                </div>
+
+            </div>
+
+            <a href="#menu" class="about-btn">
+                Discover Our Menu →
             </a>
 
         </div>
@@ -1326,235 +745,52 @@ footer small{
     </div>
 
 </section>
-
-
-<!-- SKILLS -->
-
-<section class="section skills" id="skills">
-
-    <div class="section-title">
-        <span>MY EXPERTISE</span>
-        <h2>Skills & <b>Technologies</b></h2>
-        <p>Technologies I use to bring ideas to life.</p>
+<section class="contact" id="contact">
+    <div class="contact-heading">
+        <h6>Contact <span>Us</span></h6>
+        <p>We would love to hear from you!</p>
     </div>
-
-    <div class="skill-grid">
-
-        <div class="skill-card">
-            <div class="skill-icon html">
-                <i class="fa-brands fa-html5"></i>
-            </div>
-            <h3>HTML5</h3>
-            <p>Semantic structure and clean coding.</p>
-            <div class="progress"><span style="width:90%"></span></div>
-            <div class="skill-percent">90%</div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon css">
-                <i class="fa-brands fa-css3-alt"></i>
-            </div>
-            <h3>CSS3</h3>
-            <p>Responsive layouts and modern UI design.</p>
-            <div class="progress"><span style="width:85%"></span></div>
-            <div class="skill-percent">95%</div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon js">
-                <i class="fa-brands fa-js"></i>
-            </div>
-            <h3>JavaScript</h3>
-            <p>Interactive features and functionality.</p>
-            <div class="progress"><span style="width:45%"></span></div>
-            <div class="skill-percent">45%</div>
-        </div>
-
-        <div class="skill-card">
-            <div class="skill-icon responsive">
-                <i class="fa-solid fa-mobile-screen"></i>
-            </div>
-            <h3>Responsive Design</h3>
-            <p>Websites for mobile, tablet and desktop.</p>
-            <div class="progress"><span style="width:80%"></span></div>
-            <div class="skill-percent">80%</div>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PROJECTS -->
-
-<!-- PROJECTS SECTION START -->
-<section class="projects" id="projects">
-
-    <div class="section-heading">
-        <span>MY WORK</span>
-        <h2>My Recent <b>Projects</b></h2>
-        <p>Here are some of my latest web development projects.</p>
-    </div>
-
-    <div class="project-container">
-
-        <!-- PROJECT 1 -->
-        <div class="project-card">
-
-            <a href="https://alyan2607f-cyber.github.io/NovaTech./"
-               target="_blank">
-                <div class="project-image">
-                    <img src="nova.png " alt="NovaTech Project">
-                </div>
-            </a>
-
-            <div class="project-info">
-                <span>HTML • CSS • JavaScript</span>
-                <h3>NovaTech Landing Page</h3>
-                <p>A modern and responsive landing page with beautiful design.</p>
-
-                <a href="https://alyan2607f-cyber.github.io/NovaTech./"
-                   target="_blank" class="project-btn">
-                    View Project ↗
-                </a>
-            </div>
-
-        </div>
-
-
-        <!-- PROJECT 2 -->
-        <div class="project-card">
-
-            <a href="https://alyan-work.github.io/indexd.html/"
-               target="_blank">
-                <div class="project-image">
-                    <img src="dash.png" alt="Admin Dashboard">
-                </div>
-            </a>
-
-            <div class="project-info">
-                <span>HTML • CSS • JavaScript</span>
-                <h3>Admin Dashboard</h3>
-                <p>A professional dashboard with statistics and activity sections.</p>
-
-                <a href="https://alyan-work.github.io/indexd.html/"
-                   target="_blank" class="project-btn">
-                    View Project ↗
-                </a>
-            </div>
-
-        </div>
-
-
-        <!-- PROJECT 3 -->
-        <div class="project-card">
-
-            <a href="https://alyan-work.github.io/index.html//"
-               target="_blank">
-                <div class="project-image">
-                    <img src="E com.png" alt="E-commerce Website">
-                </div>
-            </a>
-
-            <div class="project-info">
-                <span>HTML • CSS • JavaScript</span>
-                <h3>E-commerce Website</h3>
-                <p>A stylish online shopping website with product cards.</p>
-
-                <a href="https://alyan-work.github.io/index.html/"
-                   target="_blank" class="project-btn">
-                    View Project ↗
-                </a>
-            </div>
-
-        </div>
-
-    </div>
-          <!-- PROJECT 4 -->
-        <div class="project-card">
-
-            <a href="https://alyan-work.github.io/Tasty-Bite/"
-               target="_blank">
-                <div class="project-image">
-                    <img src="Tasty-bite.png" alt="Food  Website">
-                </div>
-            </a>
-
-            <div class="project-info">
-                <span>HTML • CSS • JavaScript</span>
-                <h3>Food Website</h3>
-                <p>A Delicious food online  website with Food  cards.</p>
-
-                <a href="https://alyan-work.github.io/Tasty-Bite/"
-                   target="_blank" class="project-btn">
-                    View Project ↗
-                </a>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<!-- PROJECTS SECTION END -->
-
-
-<!-- CONTACT -->
-
-<section class="section contact" id="contact">
-
-    <div class="section-title">
-        <span>CONTACT ME</span>
-        <h2>Let's Build Something <b>Great.</b></h2>
-        <p>Have an idea? I'd love to hear about it.</p>
-    </div>
-
-    <div class="contact-box">
-
-        <div class="contact-info">
-
-            <h3>Let's Talk!</h3>
-
-            <p>
-                I'm always interested in learning, connecting
-                and discussing creative web projects.
-            </p>
-
-            <div class="contact-item">
-                <i class="fa-solid fa-envelope"></i>
+    <div class="contact-info">
+        <header>Let's Talk About Food!</header>
+            <p>Have questions or feedback? Contact us anytime.</p>
+    
+       <div class="info-box">
+                <span>📍</span>
                 <div>
-                    <small>Email</small>
-                    <h4>alyan2607f@aptechsite.net</h4>
+                    <small>Our Location</small>
+                    <p>Karachi, Pakistan</p>
                 </div>
             </div>
 
-            <div class="contact-item">
-                <i class="fa-solid fa-location-dot"></i>
+            <div class="info-box">
+                <span>📞</span>
                 <div>
-                    <small>Location</small>
-                    <h4>Pakistan</h4>
+                    <small>Phone Number</small>
+                    <p>+92 3373041556</p>
                 </div>
             </div>
 
+            <div class="info-box">
+                <span>✉️</span>
+                <div>
+                    <small>Email Address</small>
+                    <p>alyan2607f@aptechsite.net</p>
+                </div>
+            </div>
         </div>
+</div>
+<form class="contact-form">
+            <header>Send Us a Message</header>
 
-        <form id="contactForm">
+            <input type="text" placeholder="Your Full Name" required>
 
-            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email Address" required>
 
-            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="text" placeholder="Subject" required>
 
-            <input type="text" id="subject" placeholder="Subject" required>
+            <textarea placeholder="Write your message..." rows="5" required></textarea>
 
-            <textarea id="message" rows="5"
-            placeholder="Your Message..." required></textarea>
-
-            <button type="submit" class="primary-btn">
-                Send Message ↗
-            </button>
-
-            <p id="formStatus"></p>
-
+            <button type="submit">Send Message ➤</button>
         </form>
 
     </div>
@@ -1562,159 +798,257 @@ footer small{
 </section>
 
 
-<!-- FOOTER -->
 
-<footer>
+<!-- foooooter -->
+<footer class="footer">
 
-    <a href="#home" class="logo">ALYAN.K<span>.</span></a>
+    <div class="footer-container">
 
-    <p>Designing Today. Building Tomorrow.</p>
+        <!-- Logo -->
+        <div class="footer-box">
+            <div class="footer-logo">
+                Tasty<span>Bite.</span>
+            </div>
 
-    <div class="footer-social">
-        <a href="https://github.com/" target="_blank"><i class="fa-brands fa-github"></i></a>
-        <a href="https://linkedin.com/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <p>
+                Delicious food, fresh ingredients and amazing flavors.
+                We bring happiness to your table with every bite!
+            </p>
+
+            <div class="social-links">
+        <ul>
+        <li><a href="https://www.facebook.com/"><b>Facebook</b></a></li>
+        <li> <a href="https://www.instagram.com/"><span>Instagram</span></a></li>
+         <li> <a href="https://github.com/Alyan-work"><p>Github</p></a></li>
+       <li> <a href="https://www.Youtube.com/"><strong>Youtube</strong></a></li>
+        </ul>
+    </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <header>Quick Links</header>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-box">
+            <header>Our Services</header>
+            <ul>
+                <li><a href="#menu">Food Delivery</a></li>
+                <li><a href="#menu">Online Ordering</a></li>
+                <li><a href="#menu">Fresh Food</a></li>
+                <li><a href="#contact">Customer Support</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-box footer-contact">
+            <header>Contact Us</header>
+
+            <p><i class="fas fa-location-dot"></i> Karachi, Pakistan</p>
+            <p><i class="fas fa-phone"></i> +92 3373041556</p>
+            <p><i class="fas fa-envelope"></i> alyan2607f@aptechsite.net</p>
+            <p><i class="fas fa-clock"></i> Mon - Sun: 2 PM - 4 AM</p>
+        </div>
+
     </div>
 
-    <div class="footer-line"></div>
-
-    <small>© 2026 Alyan Khan. All Rights Reserved.</small>
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>© 2026 <span>TastyBite</span>. All Rights Reserved.</p>
+        <p>Made with <span>♥</span> for Food Lovers</p>
+    </div>
 
 </footer>
 
-
-<button id="topBtn" title="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
-</button>
-
+<button id="backToTop" onclick="scrollToTop()">↑</button>
 
 <!-- JAVASCRIPT -->
 
 <script>
+let topBtn = document.getElementById("backToTop");
 
-// MOBILE NAVBAR
-
-const menu = document.getElementById("menu");
-const navLinks = document.getElementById("navLinks");
-
-menu.addEventListener("click",function(){
-
-    navLinks.classList.toggle("show");
-
-    menu.innerHTML = navLinks.classList.contains("show")
-    ? '<i class="fa-solid fa-xmark"></i>'
-    : '<i class="fa-solid fa-bars"></i>';
-
-});
-
-
-// CLOSE MOBILE MENU
-
-document.querySelectorAll(".nav-links a").forEach(link=>{
-
-    link.addEventListener("click",function(){
-
-        navLinks.classList.remove("show");
-
-        menu.innerHTML = '<i class="fa-solid fa-bars"></i>';
-
-    });
-
-});
-
-
-// ACTIVE NAVBAR
-
-const sections = document.querySelectorAll("section[id]");
-const links = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll",function(){
-
-    let current = "";
-
-    sections.forEach(section=>{
-
-        const top = section.offsetTop - 150;
-
-        if(window.scrollY >= top){
-            current = section.id;
-        }
-
-    });
-
-    links.forEach(link=>{
-
-        link.classList.remove("active");
-
-        if(link.getAttribute("href")==="#"+current){
-            link.classList.add("active");
-        }
-
-    });
-
-});
-
-
-// BACK TO TOP
-
-const topBtn = document.getElementById("topBtn");
-
-window.addEventListener("scroll",function(){
-
-    if(window.scrollY > 400){
+window.onscroll = function () {
+    if (document.documentElement.scrollTop > 200) {
         topBtn.style.display = "block";
-    }
-    else{
+    } else {
         topBtn.style.display = "none";
     }
+};
 
-});
-
-topBtn.addEventListener("click",function(){
-
+function scrollToTop() {
     window.scrollTo({
-        top:0,
-        behavior:"smooth"
+        top: 0,
+        behavior: "smooth"
+    });
+}
+    // Cart Array
+    let cart = [];
+
+    // Add To Cart
+    function addToCart(button) {
+
+        let item = button.parentElement;
+
+        let name = item.querySelector("h4").innerText;
+
+        let price = parseFloat(
+            item.querySelector(".price").innerText.replace("$", "")
+        );
+
+        let existingItem = cart.find(food => food.name === name);
+
+        if (existingItem) {
+
+            existingItem.quantity++;
+
+        } else {
+
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+
+        }
+
+        updateCart();
+    }
+
+
+    // Update Cart
+    function updateCart() {
+
+        let count = document.getElementById("cart-count");
+        let cartItems = document.getElementById("cart-items");
+        let cartTotal = document.getElementById("cart-total");
+
+        cartItems.innerHTML = "";
+
+        let total = 0;
+        let totalItems = 0;
+
+        if (cart.length === 0) {
+
+            cartItems.innerHTML = "<p>Your cart is empty!</p>";
+
+        }
+
+        cart.forEach(function(food, index) {
+
+            total += food.price * food.quantity;
+            totalItems += food.quantity;
+
+            cartItems.innerHTML += `
+                <div class="cart-item">
+
+                    <h4>${food.name}</h4>
+
+                    <p>Price: $${food.price.toFixed(2)}</p>
+
+                    <p>Quantity: ${food.quantity}</p>
+
+                    <button onclick="removeFromCart(${index})">
+                        ❌ Remove
+                    </button>
+
+                </div>
+            `;
+
+        });
+
+        count.innerText = totalItems;
+        cartTotal.innerText = total.toFixed(2);
+    }
+
+
+    // Remove From Cart
+    function removeFromCart(index) {
+
+        if (cart[index].quantity > 1) {
+
+            cart[index].quantity--;
+
+        } else {
+
+            cart.splice(index, 1);
+
+        }
+
+        updateCart();
+    }
+
+
+    // Clear Cart
+    function clearCart() {
+
+        cart = [];
+
+        updateCart();
+    }
+
+
+    // Search Food
+    let searchInput = document.getElementById("search");
+
+    searchInput.addEventListener("input", function() {
+
+        let searchValue = searchInput.value.toLowerCase();
+
+        let foods = document.querySelectorAll(".menu-item");
+
+        foods.forEach(function(food) {
+
+            let foodName = food.querySelector("h4").innerText.toLowerCase();
+
+            if (foodName.includes(searchValue)) {
+
+                food.style.display = "";
+
+            } else {
+
+                food.style.display = "none";
+
+            }
+
+        });
+
     });
 
+
+
+
+
+    
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("active");
+
+    if (navLinks.classList.contains("active")) {
+        menuToggle.innerHTML = "✕";
+    } else {
+        menuToggle.innerHTML = "☰";
+    }
 });
 
-
-// CONTACT FORM
-
-const contactForm = document.getElementById("contactForm");
-
-contactForm.addEventListener("submit",function(event){
-
-    event.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const subject = document.getElementById("subject").value;
-    const message = document.getElementById("message").value;
-
-    // APNA EMAIL YAHAN LIKHNA
-
-    const receiver = "your-email@example.com";
-
-    const body =
-    "Name: "+name+
-    "\nEmail: "+email+
-    "\n\nMessage: "+message;
-
-    const mailto =
-    "mailto:"+receiver+
-    "?subject="+encodeURIComponent(subject)+
-    "&body="+encodeURIComponent(body);
-
-    document.getElementById("formStatus").textContent =
-    "Opening your email application...";
-
-    window.location.href = mailto;
-
+navLinks.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuToggle.innerHTML = "☰";
+    });
 });
-
 </script>
+
+
 
 </body>
 </html>
